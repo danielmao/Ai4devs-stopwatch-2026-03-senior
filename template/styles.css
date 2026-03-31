@@ -1,0 +1,271 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f6fb;
+  --panel: #dfe2f7;
+  --panel-border: #313131;
+  --text: #111111;
+  --muted: #4f5364;
+  --green: #69eb3e;
+  --green-dark: #3bbf18;
+  --red: #f43423;
+  --red-dark: #d02619;
+  --neutral: #ffffff;
+  --neutral-dark: #dadde8;
+  --shadow: 0 18px 40px rgba(31, 35, 49, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, #ffffff 0%, #f5f6fb 45%, #eceef6 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.app__header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.app__eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.app__description {
+  width: min(100%, 36rem);
+  margin: 12px auto 0;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.timer-card {
+  display: grid;
+  gap: 24px;
+}
+
+.mode-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 360px);
+  margin: 0 auto;
+  padding: 8px;
+  border: 3px solid var(--panel-border);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.mode-switch__button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: transparent;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.mode-switch__button.is-active {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.timer-display {
+  position: relative;
+  padding: 24px 28px 18px;
+  border: 6px solid var(--panel-border);
+  border-radius: 42px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.timer-display__label,
+.timer-display__status {
+  margin: 0;
+}
+
+.timer-display__label {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.timer-display__time {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 8px 0 0;
+  font-weight: 400;
+  line-height: 0.92;
+}
+
+#main-time {
+  font-size: clamp(3.6rem, 13vw, 8.5rem);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-display__fraction {
+  min-width: 3ch;
+  padding-bottom: 12px;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-display__status {
+  margin-top: 8px;
+  min-height: 1.5em;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.timer-display.is-finished {
+  animation: pulse-finish 0.9s ease-in-out 2;
+}
+
+.countdown-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.countdown-inputs.is-hidden {
+  display: none;
+}
+
+.time-input {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.time-input input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 3px solid var(--panel-border);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.button {
+  min-height: 92px;
+  border: 6px solid var(--panel-border);
+  border-radius: 24px;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button--positive {
+  background: var(--green);
+}
+
+.button--positive:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.button--neutral {
+  background: var(--neutral);
+}
+
+.button--neutral:hover:not(:disabled) {
+  background: var(--neutral-dark);
+}
+
+.button--danger {
+  background: var(--red);
+  color: #111111;
+}
+
+.button--danger:hover:not(:disabled) {
+  background: var(--red-dark);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid #6a6ff5;
+  outline-offset: 3px;
+}
+
+@keyframes pulse-finish {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.01);
+  }
+}
+
+@media (max-width: 720px) {
+  .timer-card {
+    gap: 20px;
+  }
+
+  .timer-display {
+    padding: 18px 18px 14px;
+    border-radius: 30px;
+  }
+
+  .countdown-inputs,
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .button {
+    min-height: 76px;
+  }
+}

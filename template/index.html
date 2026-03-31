@@ -7,7 +7,85 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>Timer and Countdown</h1>
+<main class="app">
+  <header class="app__header">
+    <p class="app__eyebrow">Vanilla JS</p>
+    <h1>Stopwatch & Countdown</h1>
+    <p class="app__description">
+      Switch modes to track elapsed time or run a precise countdown.
+    </p>
+  </header>
+
+  <section class="timer-card" aria-labelledby="timer-title">
+    <div class="mode-switch" role="tablist" aria-label="Timer mode">
+      <button
+        class="mode-switch__button is-active"
+        id="stopwatch-tab"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="countdown-inputs"
+        data-mode="stopwatch"
+      >
+        Stopwatch
+      </button>
+      <button
+        class="mode-switch__button"
+        id="countdown-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="countdown-inputs"
+        data-mode="countdown"
+      >
+        Countdown
+      </button>
+    </div>
+
+    <div class="timer-display" aria-live="polite" aria-atomic="true">
+      <p class="timer-display__label" id="timer-title">Stopwatch mode</p>
+      <div class="timer-display__time" aria-label="Current time">
+        <span id="main-time">00:00:00</span>
+        <span class="timer-display__fraction" id="fraction-time">000</span>
+      </div>
+      <p class="timer-display__status" id="status-message">
+        Ready to start.
+      </p>
+    </div>
+
+    <form
+      class="countdown-inputs is-hidden"
+      id="countdown-inputs"
+      aria-label="Countdown configuration"
+    >
+      <label class="time-input">
+        <span>Hours</span>
+        <input id="hours-input" type="number" min="0" max="99" value="0" inputmode="numeric">
+      </label>
+      <label class="time-input">
+        <span>Minutes</span>
+        <input id="minutes-input" type="number" min="0" max="59" value="8" inputmode="numeric">
+      </label>
+      <label class="time-input">
+        <span>Seconds</span>
+        <input id="seconds-input" type="number" min="0" max="59" value="0" inputmode="numeric">
+      </label>
+    </form>
+
+    <div class="controls" aria-label="Timer controls">
+      <button class="button button--positive" id="start-button" type="button">
+        Start
+      </button>
+      <button class="button button--neutral" id="pause-button" type="button" disabled>
+        Pause
+      </button>
+      <button class="button button--danger" id="reset-button" type="button">
+        Clear
+      </button>
+    </div>
+  </section>
+</main>
+
 <script src="script.js"></script>
 </body>
 </html>
